@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** Renderer for the example dashboard widget.
- **
- ** This class produces the data displayed in the widget.
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.example.widgets;
 
 
@@ -13,6 +13,11 @@ import com.kingsrook.qqq.backend.core.model.actions.widgets.RenderWidgetOutput;
 import com.kingsrook.qqq.backend.core.model.dashboard.widgets.StatisticsData;
 
 
+/*******************************************************************************
+ ** Renderer for the example dashboard widget.
+ **
+ ** This class produces the data displayed in the widget.
+ *******************************************************************************/
 public class ExampleDashboardWidgetRenderer extends AbstractWidgetRenderer
 {
    /*******************************************************************************

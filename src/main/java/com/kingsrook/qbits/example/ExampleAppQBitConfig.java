@@ -1,13 +1,8 @@
-/*******************************************************************************
- ** Configuration class for the Example Application QBit.
- **
- ** Application QBits support:
- ** - Backend configuration for data storage
- ** - Optional table prefixing for multi-instance deployment
- ** - Feature toggles for optional modules
- ** - Security key prefix for permission scoping
- ** - Integration hooks for other QBits
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.example;
 
 
@@ -19,6 +14,16 @@ import com.kingsrook.qqq.backend.core.model.metadata.qbits.QBitConfig;
 import com.kingsrook.qqq.backend.core.utils.StringUtils;
 
 
+/*******************************************************************************
+ ** Configuration class for the Example Application QBit.
+ **
+ ** Application QBits support:
+ ** - Backend configuration for data storage
+ ** - Optional table prefixing for multi-instance deployment
+ ** - Feature toggles for optional modules
+ ** - Security key prefix for permission scoping
+ ** - Integration hooks for other QBits
+ *******************************************************************************/
 public class ExampleAppQBitConfig implements QBitConfig
 {
    private String  backendName;
@@ -85,12 +90,18 @@ public class ExampleAppQBitConfig implements QBitConfig
    // Getters and fluent setters                                               //
    //////////////////////////////////////////////////////////////////////////////
 
+   /*******************************************************************************
+    ** Return the backend name.
+    *******************************************************************************/
    public String getBackendName()
    {
       return backendName;
    }
 
 
+   /*******************************************************************************
+    ** Set the backend name and return this instance.
+    *******************************************************************************/
    public ExampleAppQBitConfig withBackendName(String backendName)
    {
       this.backendName = backendName;
@@ -98,12 +109,18 @@ public class ExampleAppQBitConfig implements QBitConfig
    }
 
 
+   /*******************************************************************************
+    ** Return the table name prefix.
+    *******************************************************************************/
    public String getTableNamePrefix()
    {
       return tableNamePrefix;
    }
 
 
+   /*******************************************************************************
+    ** Set the table name prefix and return this instance.
+    *******************************************************************************/
    public ExampleAppQBitConfig withTableNamePrefix(String tableNamePrefix)
    {
       this.tableNamePrefix = tableNamePrefix;
@@ -111,12 +128,18 @@ public class ExampleAppQBitConfig implements QBitConfig
    }
 
 
+   /*******************************************************************************
+    ** Return the enable child module.
+    *******************************************************************************/
    public Boolean getEnableChildModule()
    {
       return enableChildModule;
    }
 
 
+   /*******************************************************************************
+    ** Set the enable child module and return this instance.
+    *******************************************************************************/
    public ExampleAppQBitConfig withEnableChildModule(Boolean enableChildModule)
    {
       this.enableChildModule = enableChildModule;
@@ -124,12 +147,18 @@ public class ExampleAppQBitConfig implements QBitConfig
    }
 
 
+   /*******************************************************************************
+    ** Return the security key prefix.
+    *******************************************************************************/
    public String getSecurityKeyPrefix()
    {
       return securityKeyPrefix;
    }
 
 
+   /*******************************************************************************
+    ** Set the security key prefix and return this instance.
+    *******************************************************************************/
    public ExampleAppQBitConfig withSecurityKeyPrefix(String securityKeyPrefix)
    {
       this.securityKeyPrefix = securityKeyPrefix;
@@ -137,12 +166,18 @@ public class ExampleAppQBitConfig implements QBitConfig
    }
 
 
+   /*******************************************************************************
+    ** Return the on entity created handler.
+    *******************************************************************************/
    public QCodeReference getOnEntityCreatedHandler()
    {
       return onEntityCreatedHandler;
    }
 
 
+   /*******************************************************************************
+    ** Set the on entity created handler and return this instance.
+    *******************************************************************************/
    public ExampleAppQBitConfig withOnEntityCreatedHandler(QCodeReference onEntityCreatedHandler)
    {
       this.onEntityCreatedHandler = onEntityCreatedHandler;
@@ -150,12 +185,18 @@ public class ExampleAppQBitConfig implements QBitConfig
    }
 
 
+   /*******************************************************************************
+    ** Return the custom validation provider.
+    *******************************************************************************/
    public QCodeReference getCustomValidationProvider()
    {
       return customValidationProvider;
    }
 
 
+   /*******************************************************************************
+    ** Set the custom validation provider and return this instance.
+    *******************************************************************************/
    public ExampleAppQBitConfig withCustomValidationProvider(QCodeReference customValidationProvider)
    {
       this.customValidationProvider = customValidationProvider;

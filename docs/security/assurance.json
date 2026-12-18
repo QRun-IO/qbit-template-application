@@ -1,0 +1,17 @@
+{
+   "schemaVersion": 1,
+   "badge": {
+      "applicability": "required",
+      "reason": "Apply the Product enrollment requirement pending maintainer verification of scope and project identity.",
+      "projectUrl": null,
+      "evidence": "docs/security/best-practices.md"
+   },
+   "fuzzing": {
+      "applicability": "not-applicable",
+      "reason": "The process receives QRecord objects from QQQ. It compares a status field and updates the record. It does not parse uploads, protocols or encoded payloads.",
+      "targets": [],
+      "command": "",
+      "workflow": null,
+      "evidence": "docs/security/fuzzing.md"
+   }
+}

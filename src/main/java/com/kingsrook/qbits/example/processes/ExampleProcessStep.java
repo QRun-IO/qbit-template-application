@@ -1,11 +1,8 @@
-/*******************************************************************************
- ** Example process step demonstrating business logic implementation.
- **
- ** This shows:
- ** - Standard process step patterns
- ** - Input/output handling
- ** - Logging conventions
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.example.processes;
 
 
@@ -21,10 +18,28 @@ import com.kingsrook.qqq.backend.core.processes.implementations.etl.streamedwith
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
-public class ExampleProcessStep extends AbstractTransformStep
+/*******************************************************************************
+ ** Example process step demonstrating business logic implementation.
+ **
+ ** This shows:
+ ** - Standard process step patterns
+ ** - Input/output handling
+ ** - Logging conventions
+ *******************************************************************************/
+public class ExampleProcessStep extends AbstractTransformStep implements com.kingsrook.qqq.backend.core.actions.processes.BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(ExampleProcessStep.class);
 
+
+
+   /*******************************************************************************
+    ** Execute this example as the registered backend step.
+    *******************************************************************************/
+   @Override
+   public void run(RunBackendStepInput input, RunBackendStepOutput output) throws QException
+   {
+      runOnePage(input, output);
+   }
 
 
    /*******************************************************************************
@@ -33,7 +48,7 @@ public class ExampleProcessStep extends AbstractTransformStep
    @Override
    public void runOnePage(RunBackendStepInput input, RunBackendStepOutput output) throws QException
    {
-      List<QRecord> records = input.getRecords();
+      List<QRecord> records = input.getRecords() == null ? List.of() : input.getRecords();
       LOG.info("Processing records", logPair("count", records.size()));
 
       for(QRecord record : records)
